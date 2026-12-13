@@ -67,6 +67,15 @@ function validate(line: string): void {
   if (!line.includes("The dog was asleep. I was on.")) {
     fail("entry must end on the turn: the dog was asleep, the light was on");
   }
+  // Exactly one em-dash (the blame separator) and three sentences:
+  // the excuse, the blame, the turn — the shape, locked in.
+  if ((line.match(/—/g) ?? []).length !== 1) {
+    fail("entry must hold exactly one em-dash, before the blame");
+  }
+  const terminators = (line.match(/\./g) ?? []).length;
+  if (terminators !== 3) {
+    fail(`entry must be three sentences, found ${terminators} periods`);
+  }
 }
 
 function main(): void {
